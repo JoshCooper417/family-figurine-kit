@@ -1,0 +1,106 @@
+# Project brief: the single source of truth for one session.
+# Leave any field blank if it doesn't apply — this is a lightweight reference, not a mandatory form.
+# When a locked requirement changes later, bump `version` and note what needs re-checking.
+
+session: ""            # set by new_session.py
+version: 1
+changelog:
+  - version: 1
+    date: ""
+    change: "Created from template"
+    recheck: []
+
+object:
+  type: figurine-set   # figurine-set | role-set (e.g. a game set) | functional-body (figures decorate a functional object) | other
+  description: ""
+  module: object_module.md   # filled during the stage 1 brainstorm
+
+purpose:
+  occasion: ""
+  recipient: ""
+  display_or_play: display   # display | handled | play
+  children_under_3_in_home: false
+  pre_mortem: ""             # "Imagine you unbox it and you're disappointed. Why?"
+
+style:
+  look: ""                   # e.g. "Pixar-like vinyl collectible"
+  loved_refs: []             # paths or URLs
+  disliked_refs: []
+  head_to_body: {}           # per person or age band; for small (~50-90 mm) stylized matte prints default ~{adult: 4.1, child: 3.4, toddler: 3.0, infant: 2.1}; taller (120 mm+) or realistic sets can use higher ratios
+  pose_notes: "Varied natural poses (relaxed arms at sides with fingers together as sturdy fallback; avoid clone poses unless intentional)"
+  expression_notes: "Warm closed or subtle smiles by default at all heights; chunky face-flush glasses frames if worn"
+  palette_rules:
+    - "No crushed dark blobs on clothing/hair (lift dark areas above near-black), while protecting pupils and upper lashes so eyes stay crisp and dark"
+  lighting_rule: "Flat, shadowless matte albedo; subtle circular white eye catchlights ARE allowed (matte resin lacks natural specular shine); no harsh baked shadows or rim lights"
+  plinth:
+    shape: disc              # disc | none | shaped
+    height_mm: 2.5           # lean solid plinth sized pre-pilot (typically 2.0-3.0 mm matched to strength/socket; freeze geometry after pilot passes); added in 3D, never drawn in 2D
+    diameter_rule: "fits the figure's footprint plus 2 mm"
+    engraving: ""
+
+scale:
+  mode: true-relative        # true-relative | normalized | by-role
+  tallest_mm: null           # wide range works (~40-60 mm game pieces, ~70-90 mm tabletop, ~100-150 mm+ statues); print volume scales by height^3
+  max_footprint_mm: null
+  notes: ""
+
+lineup_order: []             # left-to-right order of people in the lineup
+
+tradeoffs_ranked:            # 1 = most important. No ties. Every later downgrade must cite this list.
+  - color_fidelity
+  - fine_detail
+  - durability
+  - cost
+  - deadline
+
+materials:
+  process_family: ""         # photoreal-full-color | multi-color-fdm | single-color | painted
+  resin_grade: ""            # e.g. "WJP Standard Full-Color Resin (Matte)" | "WJP Full-Color Tough Resin" | "Mimaki UV" | "Multi-color PLA/PETG"
+  finish: matte              # matte (default; exact dims) | glossy (adds ~0.1-0.2 mm/face; avoid on tight sockets)
+  notes: ""
+
+budget:
+  ceiling_usd: null          # all-in, including subscriptions
+  includes_subscriptions: true
+  caps:                      # enforced by scripts/ledger.py; key is <vendor>_<unit>
+    meshy_credits: 1000
+    usd: null                # defaults to ceiling_usd when null
+
+price_probe:                 # filled in stage 1 from live quotes, never from memory
+  date: ""
+  proxy_model: ""
+  quotes: []                 # {vendor, process, size_mm, price_usd, lead_days, url}
+  cost_model: {}             # {process: {per_part_floor_usd, usd_per_cm3, shipping_usd, lead_days}}
+  packages: []               # 2-3 offered packages with what each gives up
+
+logistics:
+  ship_to:                   # real values only; never placeholders
+    name: ""
+    address: ""
+    phone: ""
+    email: ""
+  deadline: ""               # YYYY-MM-DD, date the pieces must be in hand
+  deadline_reason: ""
+  travel_notes: ""
+
+privacy:
+  raw_photos_may_go_to: []   # services allowed to receive raw photos (e.g. antigravity-generate-image or external image API)
+  stylized_only_to: [meshy]  # services that may only receive stylized images
+  delete_raw_photos_after: true
+
+approvals:
+  approvers: []              # who can approve gates
+  options_per_round: 3
+  max_rounds_per_person: 3
+
+models:                      # pinned per session; record exact versions used
+  image: ""                  # e.g. antigravity-generate-image (built-in) or external image API model
+  three_d:
+    vendor: meshy
+    model: meshy-7.1
+    api_key_source: ""       # private_gdoc (owner-only, never shared) | credential_prompt | env
+  ab_test_on_pilot: false
+
+vendors_to_quote: []         # default starting bureau: JLC3DP (see resources/jlc3dp_guide.md + vendors_and_processes.md)
+
+open_questions: []           # shown on the family board until resolved

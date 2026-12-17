@@ -1,0 +1,9 @@
+Pillow>=10.1
+numpy>=1.24
+PyYAML>=6.0
+# Optional but recommended for stages 2-3 (for dynamic agent scripts and check_3mf.py):
+# pillow-heif   (HEIC/HEIF phone photo decoding)
+# lib3mf        (3MF export and extra round-trip check in check_3mf.py)
+# trimesh       (mesh scaling, GLB/STL helpers)
+# manifold3d    (exact Boolean unions for plinths and accessories)
+# cadquery      (optional alternative to OpenSCAD for exact parts from the object module)

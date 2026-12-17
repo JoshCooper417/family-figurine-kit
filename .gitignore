@@ -1,0 +1,14 @@
+# All family sessions stay out of git (live on Google Drive + local scratch)
+sessions/
+*.heic
+*.HEIC
+
+# Secrets
+.env
+*.env
+
+# Runtime
+*.lock
+__pycache__/
+*.pyc
+.DS_Store

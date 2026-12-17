@@ -1,0 +1,39 @@
+# One file per person: people/<name>/spec.yaml
+
+name: ""
+species: human               # human | pet (pets skip human age-order & adult head-ratio checks in lineup.py)
+age: null                    # years; infants as decimals (0.75)
+real_height: ""              # approx real-world height (e.g. "5'8\"" or "173 cm"); confirm before Round 1 when scale.mode is true-relative
+role: ""                     # e.g. a game piece, or empty for a standalone figure
+target_height_mm: null       # total printed height INCLUDING the shared plinth
+pose: ""
+expression: ""
+identity_checklist: []       # every item must be visible in the locked sheet, e.g. "round glasses", "navy cap", "cultural headwear"
+outfit: ""
+
+references:                  # paths under people/<name>/refs/ (gitignored)
+  face: ""                   # evenly lit, frontal
+  hair_daylight: ""          # hair in daylight, not shade
+  outfit: ""                 # full body
+  extra: []
+
+swatches: {}                 # optional: written by scripts/swatch.py (use on pilot or tricky colors; customer card confirmation optional)
+                             # e.g. hair: {p50_hex: "#7a5a3f", confirmed: true}
+
+status: drafting             # drafting | front-approved | locked
+
+candidates: []               # {round, path, critic_pass, notes}
+
+locked_sheet:                # paths relative to this folder
+  front: ""
+  three_quarter: ""
+  side: ""
+  back: ""
+
+render_front: ""             # stage 3: front render of the export file (lineup.py --source render)
+
+head_box: null               # [x0, y0, x1, y1] of the head in locked_sheet.front pixels; used by lineup.py
+render_head_box: null        # optional: [x0, y0, x1, y1] of the head in render_front pixels (used by lineup.py --source render)
+
+feedback: []                 # structured deltas from the customer: {round, change, scope: person|brief}
+notes: []
