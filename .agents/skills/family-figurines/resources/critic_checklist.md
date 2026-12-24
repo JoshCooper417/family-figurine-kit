@@ -66,4 +66,4 @@ Solo piece critics can score individual figures 8.5–9.5/10 while missing set-w
 ### G. Mandatory macro QA after surgical 3D edits
 
 - **After any 0-credit facial mesh edit** (nose tuck, dimple heal, hairline shift): inspect a **raking-light untextured clay close-up** to catch creases, folded triangles, or pinholes invisible under textured renders.
-- **After any thin-wall reinforcement** (e.g., eyewear): inspect **multi-angle solid renders** (never sparse point/wireframe z-buffers) to confirm clean geometry and open eye apertures.
+- **After any thin-wall reinforcement** (e.g., eyewear): inspect **multi-angle solid renders** (never sparse point/wireframe z-buffers) to confirm clean geometry and open eye apertures. For open-rim eyewear, verify **both** front-to-back depth (`Y ≥ 1.0 mm`) **and** front-facing radial rim width (`X/Z ≥ 0.8 mm`), and/or fuse the outer-lower rim into the cheek so no `< 0.5 mm` span floats over an air gap.
